@@ -20,11 +20,13 @@ def main_menu(player_name, health, gold, rooms_explored, inventory):
         print(f"Health: {health}")
         print(f"Gold: {gold}")
         print(f"Rooms Explored: {rooms_explored}/10")
+        print()
         print("1. Explore Next Room")
         print("2. View Inventory")
         print("3. Use Healing Potion")
         print("4. Save Game")
         print("5. Quit Game")
+        print()
 
         choice = input("\nEnter your choice: ")
 
@@ -73,10 +75,10 @@ def monster_combat(health, gold):
         min_damage = 7
         max_damage = 12
 
-    print(f"A random {name} appears!!")
+    print(f"A wild {name} appears!!")
+    print(f'Your health: {health}')
 
     while health > 0 and monster_health > 0:
-        print(f'Your health: {health}')
         print(f'{name} health: {monster_health}')
         print()
 
@@ -140,7 +142,7 @@ def explore(health, gold, inventory):
     return health, gold
 
 def empty_room():
-    print("You enter a dark, empty room")
+    print("You enter a dark, empty room...")
     print("There is nothing here.")
 
 def treasure(gold):
@@ -173,6 +175,7 @@ def use_of_healing(health, inventory):
         print("You have no healing potions")
 
     return health
+
 def healing_potion(inventory):
 
     inventory.append("Healing Potion")
@@ -190,6 +193,7 @@ def view_inventory(inventory):
             print(f"{i}. {item}")
 
     print(f"Total items: {len(inventory)}")
+
 def save_game(player_name, health, gold, rooms_explored, inventory):
 
     player = [player_name, health, gold, rooms_explored, inventory]
@@ -216,7 +220,7 @@ def load_game():
         print("No saved game exists")
 
 def game_result(player_name, health, gold, rooms_explored):
-    if rooms_explored == 10 and health >0:
+    if rooms_explored == 10 and health > 0:
         print("================================")
         print("         CONGRATULATIONS!     ")
         print("================================")
@@ -225,7 +229,7 @@ def game_result(player_name, health, gold, rooms_explored):
         print(f"Remaining Health: {health}")
         print(f"Total Gold: {gold}")
         print("You Win!")
-    elif health <=0:
+    elif health <= 0:
         print(f"Rooms Explored: {rooms_explored}")
         print(f"Remaining Health: {health}")
         print(f"Total Gold: {gold}")
@@ -238,6 +242,7 @@ def main():
         print("1. New Game")
         print("2. Load Game")
         print("3. Exit")
+        print()
 
         choice = input("Enter your choice: ")
 
@@ -248,8 +253,9 @@ def main():
             load_game()
 
         elif choice == "3":
+            print("Goodbye!")
             break
-
+            
         else:
             print("Invalid choice")
 
